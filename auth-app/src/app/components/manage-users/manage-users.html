@@ -1,0 +1,59 @@
+<!-- <div class="container mt-4">
+  <h3>Manage Users</h3>
+
+  <table
+    *ngIf="users.length > 0; else noUsers"
+    class="table table-bordered mt-3"
+  >
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users; trackBy: trackById">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.mobile }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-primary me-1"
+                  (click)="changeRole(user)">
+            Change Role
+          </button>
+          <button class="btn btn-sm btn-outline-danger me-1"
+                  (click)="deleteUser(user)">
+            Delete
+          </button>
+          <button class="btn btn-sm btn-outline-warning"
+                  [routerLink]="['/edit-user', user.id]">
+            Edit
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noUsers>
+    <div class="alert alert-info mt-3">
+      No users found.
+    </div>
+  </ng-template>
+</div> -->
+
+<div class="container mt-4">
+  <h3>Manage Users</h3>
+
+  <app-user-table
+    [users]="users"
+    [showActions]="true"
+    [showRole]="true"
+    (changeRole)="changeRole($event)"
+    (deleteUser)="deleteUser($event)">
+  </app-user-table>
+</div>

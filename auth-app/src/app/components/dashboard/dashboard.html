@@ -1,0 +1,91 @@
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand">AuthApp</span>
+  <button
+    class="btn btn-outline-light btn-sm"
+    (click)="logout()">
+    Logout
+  </button>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- ROLE INFO -->
+  @if (isAdmin) {
+    <div class="alert alert-primary">
+      Logged in as <b>ADMIN</b>
+    </div>
+  }
+
+  @if (!isAdmin) {
+    <div class="alert alert-success">
+      Logged in as <b>USER</b>
+    </div>
+  }
+
+  <!-- ACCOUNT STATUS -->
+  @switch (userStatus) {
+    @case ('active') {
+      <div class="alert alert-success">✅ Account is active</div>
+    }
+    @case ('pending') {
+      <div class="alert alert-warning">⏳ Account pending approval</div>
+    }
+    @default {
+      <div class="alert alert-danger">❌ Account blocked</div>
+    }
+  }
+
+  <!-- DASHBOARD CONTENT -->
+  @if (userStatus === 'active') {
+
+    <!-- ADMIN -->
+    @if (isAdmin) {
+      <div class="card shadow-sm mt-4 p-4 border-primary">
+        <h4>Admin Dashboard</h4>
+        <p class="text-muted">
+          You can add, manage, and control users.
+        </p>
+
+        <button
+          class="btn btn-primary"
+          routerLink="/add-user">
+          Add User
+        </button>
+
+        <button
+          class="btn btn-outline-secondary ms-2"
+          routerLink="/manage-users">
+          Manage Users
+        </button>
+        <button
+          class="btn btn-outline-secondary ms-2"
+          routerLink="/profile">
+          My Profile
+        </button>
+      </div>
+    }
+
+    <!-- USER -->
+    @if (!isAdmin) {
+      <div class="card shadow-sm mt-4 p-4 border-success">
+        <h4>User Dashboard</h4>
+        <p class="text-muted">
+          You can view User details.
+        </p>
+
+        <button
+          class="btn btn-success"
+          routerLink="/employees">
+          View Users
+        </button>
+
+        <button
+  class="btn btn-outline-secondary ms-2"
+  routerLink="/profile">
+  My Profile
+</button>
+      </div>
+    }
+  }
+</div>

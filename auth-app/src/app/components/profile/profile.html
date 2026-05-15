@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h3>My Profile</h3>
+
+  <form
+    [formGroup]="profileForm"
+    (ngSubmit)="updateProfile()">
+
+    <input
+      class="form-control mb-2"
+      placeholder="Name"
+      formControlName="name" />
+
+    <input
+      class="form-control mb-2"
+      placeholder="Email"
+      formControlName="email" />
+
+    <input
+      class="form-control mb-3"
+      placeholder="Mobile"
+      formControlName="mobile" />
+
+    <button
+      class="btn btn-primary"
+      type="submit">
+      Save Changes
+    </button>
+
+  </form>
+</div>

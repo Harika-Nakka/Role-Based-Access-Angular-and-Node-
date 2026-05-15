@@ -1,0 +1,31 @@
+<!-- <div class="container mt-4">
+  <h3>User Details</h3>
+
+   <table class="table table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.mobile }}</td>
+      </tr>
+    </tbody>
+  </table> 
+</div> -->
+
+<div class="container mt-4">
+  <h3>User Details</h3>
+
+  <app-user-table
+    [users]="employees"
+    [showActions]="false"
+    [showRole]="false">
+  </app-user-table>
+</div>

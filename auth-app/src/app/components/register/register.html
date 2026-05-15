@@ -1,0 +1,72 @@
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg p-4" style="width: 450px">
+    <h3 class="text-center mb-4">Create Account</h3>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" formControlName="name" />
+
+        @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+          <div class="text-danger small">Name is required</div>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          class="form-control"
+          formControlName="email"
+          [ngClass]="{
+            'is-invalid': registerForm.get('email')?.invalid && registerForm.get('email')?.touched,
+          }"
+        />
+
+        @if (registerForm.get('email')?.errors?.['email'] && registerForm.get('email')?.touched) {
+          <div class="text-danger small">Invalid email format</div>
+        }
+      </div>
+
+      <!-- Mobile -->
+      <div class="mb-3">
+        <label class="form-label">Mobile</label>
+        <input class="form-control" formControlName="mobile" />
+
+        @if (
+          registerForm.get('mobile')?.errors?.['pattern'] && registerForm.get('mobile')?.touched
+        ) {
+          <div class="text-danger small">Mobile must be 10 digits</div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" formControlName="password" />
+
+        <!-- PASSWORD RULES (this block) -->
+        <ul class="small text-muted mt-2">
+          @for (rule of passwordRules; track rule) {
+            <li>{{ rule }}</li>
+          }
+        </ul>
+
+        <!-- PASSWORD VALIDATION ERROR -->
+        @if (
+          registerForm.get('password')?.errors?.['pattern'] && registerForm.get('password')?.touched
+        ) {
+          <div class="text-danger small">Password must meet the above criteria</div>
+        }
+      </div>
+
+      <button class="btn btn-success w-100" [disabled]="registerForm.invalid">Register</button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

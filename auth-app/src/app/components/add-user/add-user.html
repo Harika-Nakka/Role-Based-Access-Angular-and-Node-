@@ -1,0 +1,12 @@
+<div class="container mt-4">
+  <h3>Add User</h3>
+
+  <form [formGroup]="userForm" (ngSubmit)="addUser()">
+    <input class="form-control mb-2" placeholder="Name" formControlName="name">
+    <input class="form-control mb-2" placeholder="Email" formControlName="email">
+    <input class="form-control mb-2" placeholder="Mobile" formControlName="mobile">
+    <input class="form-control mb-2" placeholder="Password" type="password" formControlName="password">
+
+    <button class="btn btn-primary">Create User</button>
+  </form>
+</div>

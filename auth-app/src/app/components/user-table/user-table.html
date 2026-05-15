@@ -1,0 +1,58 @@
+<div class="table-responsive">
+    @if (users.length > 0) {
+  <table class="table table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+
+        @if (showRole) {
+          <th>Role</th>
+        }
+
+        @if (showActions) {
+          <th>Action</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (user of users; track user.id) {
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.mobile }}</td>
+
+          @if (showRole) {
+            <td>{{ user.role }}</td>
+          }
+
+          @if (showActions) {
+            <td class="action-buttons">
+              <button class="btn btn-sm btn-outline-primary me-1"
+                      (click)="changeRole.emit(user)">
+                Change Role
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger me-1"
+                      (click)="deleteUser.emit(user)">
+                Delete
+              </button>
+
+              <button class="btn btn-sm btn-outline-warning"
+                      [routerLink]="['/edit-user', user.id]">
+                Edit
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <div class="alert alert-info mt-3">
+    No users found.
+  </div>
+}
+</div>

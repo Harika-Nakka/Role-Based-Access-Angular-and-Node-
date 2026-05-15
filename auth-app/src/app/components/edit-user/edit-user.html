@@ -1,0 +1,13 @@
+<div class="container mt-4">
+  <h3>Edit User</h3>
+
+  <form [formGroup]="userForm" (ngSubmit)="updateUser()">
+    <input class="form-control mb-2" placeholder="Name" formControlName="name">
+    <input class="form-control mb-2" placeholder="Email" formControlName="email">
+    <input class="form-control mb-2" placeholder="Mobile" formControlName="mobile">
+
+    <button class="btn btn-primary">
+      Update
+    </button>
+  </form>
+</div>

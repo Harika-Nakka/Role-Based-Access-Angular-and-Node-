@@ -1,0 +1,44 @@
+
+/* ===== GLOBAL RESPONSIVE STYLES =====
+
+/* Small devices (mobile & tablet) */
+@media (max-width: 768px) {
+
+  /* Reduce table text size */
+  .table th,
+  .table td {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  /* Stack action buttons vertically */
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Make buttons full width on mobile */
+  .action-buttons button {
+    width: 100%;
+  }
+
+  /* Reduce container padding */
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  
+/* Profile form inputs */
+  input,
+  button {
+    width: 100%;
+  }
+
+  /* Space between button and inputs */
+  button {
+    margin-top: 8px;
+  }
+
+}  
